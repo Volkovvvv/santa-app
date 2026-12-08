@@ -40,14 +40,15 @@ let storage: { client: S3Client; bucket: string } | undefined;
 
 export function getStorage() {
   if (storage) return storage;
-  const { R2_ACCOUNT_ID, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_ENDPOINT } = process.env;
+  const { R2_ACCOUNT_ID, R2_BUCKET, R2_BUCKET_NAME, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_ENDPOINT } = process.env;
+  const bucket = R2_BUCKET?.trim() || R2_BUCKET_NAME?.trim();
   const endpoint = R2_ENDPOINT || (R2_ACCOUNT_ID && `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`);
-  if (!endpoint || !R2_BUCKET || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY) {
+  if (!endpoint || !bucket || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY) {
     throw new Error('Storage configuration missing');
   }
 
   storage = {
-    bucket: R2_BUCKET,
+    bucket,
     client: new S3Client({
       endpoint,
       region: 'auto',

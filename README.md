@@ -47,7 +47,7 @@ pnpm build
 | Переменная | Значение |
 | --- | --- |
 | `R2_ACCOUNT_ID` | Account ID из Cloudflare |
-| `R2_BUCKET` | Имя приватного bucket |
+| `R2_BUCKET` | Имя приватного bucket. Также поддерживается `R2_BUCKET_NAME` |
 | `R2_ACCESS_KEY_ID` | S3 Access Key ID |
 | `R2_SECRET_ACCESS_KEY` | S3 Secret Access Key |
 | `PUBLISH_API_KEY` | Ключ из `openssl rand -hex 32` |
